@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL to SQL Server File load</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>SQL to SQL Server File load</h1>
+</header>
+
+<main>
+
+<h2>Text File to SQL and SQL-to-SQL Transformations: Enhancing Data Workflows</h2>
+<p class="intro-paragraph"> This project is designed to guide you through the process of loading text file data into SQL Server and utilizing efficient ETL (Extract, Transform, Load) techniques to transform and manage SQL-based data. It covers key concepts such as data validation, schema mapping, and staging, as well as advanced SQL-to-SQL workflows for optimized database operations. With practical examples and hands-on instructions, this guide emphasizes how to transform, streamline, and query SQL data effectively. Perfect for students, professionals, and data enthusiasts, this project serves as a comprehensive reference for mastering text-to-SQL and SQL-to-SQL pipelines in SQL Server environments.</p>
+     <div class="content-section">
+
+     <section>
+    <h2>Step 1:  Create a New Target Database</h2>
+    <p>The first step in loading data from one SQL Server table to another involves creating a new target database to store the transferred data:
+
+Open SQL Server Management Studio:
+Launch SQL Server Management Studio (SSMS) and connect to the desired server instance.
+Create a New Database:
+Right-click on the Databases folder in the Object Explorer and select New Database.
+Provide Database Details:
+Enter the name of the database in the Database Name field (e.g., Learn SSIS2).
+Leave other settings as default unless specific customization is required.
+Review Database Files:
+Ensure a primary file for rows (Learn SSIS2_ROWS) and a log file (Learn SSIS2_LOG) have been created with appropriate sizes and paths.
+Finalize Creation:
+Click OK to create the database, which will now appear in the Databases folder under the server.</p>
+    <img src="images/sql-to-step001.png" alt="Step 1 Screenshot">
+  </section>
+   <section>
+    <h2>Step 3: Create and Rename the SSIS Package</h2>
+    <p>This step involves creating a new SSIS package to load data from the LearningSSIS.tblEmployee table to the target SQL Server database:
+
+Open Visual Studio:
+Launch SQL Server Data Tools (SSDT) or Visual Studio and open the SSIS project.
+Ensure the current project is set up to manage SSIS packages.
+Create a New SSIS Package:
+Navigate to the Solution Explorer on the right panel.
+Right-click on the SSIS Packages folder, then select New SSIS Package from the context menu.
+Rename the Package:
+Click to rename the newly created package for clarity and identification:
+For example, rename it to Load_SQLTableToSQLTable.dtsx to reflect its purpose.
+Prepare for Configuration:
+Open the package by double-clicking it, which will display the Control Flow tab as the workspace for building the data transfer process.</p>
+    <img src="images/sql-to-step003.png" alt="Step 3 Screenshot">
+  </section>
+   </section>
+   <section>
+    <h2>Step 4: Add and Configure the Data Flow Task</h2>
+    <p>After creating the SSIS package, add a Data Flow Task to define the workflow for transferring data between SQL Server tables:
+
+Navigate to the Control Flow Tab:
+Open the Control Flow tab in the SSIS package workspace.
+This is where you configure the overall workflow for the data transfer.
+Add a Data Flow Task:
+From the SSIS Toolbox on the left panel, drag and drop the Data Flow Task onto the Control Flow workspace.
+This task is used to define the process for extracting, transforming, and loading data.
+Rename the Data Flow Task:
+Click on the task and rename it to something meaningful, such as SQL-to-SQL Data Flow, making it clear for identification.
+Open the Task:
+Double-click the Data Flow Task to switch to the Data Flow tab. This opens the workspace where source and destination components will be configured.
+</p>
+    <img src="images/sql-to-step004.png" alt="Step 4 Screenshot">
+    </section>
+   <section>
+    <h2>Step 5: Add a Connection Manager for SQL Server</h2>
+    <p>To facilitate data transfer between SQL Server tables, configure a connection manager in the SSIS package:
+
+Access Connection Managers:
+In the SSIS package workspace, navigate to the Connection Managers panel at the bottom.
+Right-click within the panel and select New Connection from the context menu.
+Choose Connection Manager Type:
+In the Add SSIS Connection Manager dialog, scroll down and select OLEDB (used for SQL Server connections).
+Click Add:
+Click the Add button to proceed with configuring this connection manager.
+</p>
+    <img src="images/sql-to-step005.png" alt="Step 5 Screenshot">
+    </section>
+     <section>
+    <h2>Step 6: Configure the SQL Server Connection Manager</h2>
+    <p>After adding the connection manager in the previous step, configure it to establish a connection to the source SQL Server database (Learning SSIS):
+
+Select Provider:
+Ensure the provider is set to Native OLE DB\SQL Server Native Client 11.0 for compatibility with SQL Server connections.
+Specify the Server Name:
+Enter the name of the SQL Server instance (e.g., DESKTOP-IC5ONPG\MSSQLSERVER02 in this example).
+Use the Refresh button if needed to populate available server instances.
+Authentication:
+Select Windows Authentication or enter relevant username and password if using SQL Server authentication.
+Choose the Database:
+Under the Connect to a database section, select or enter the source database name (e.g., Learning SSIS) that contains the source table (tblEmp).
+Test the Connection:
+Click the Test Connection button to verify that the configured connection can communicate with the server and database. Ensure a "test succeeded" message is displayed.
+Finalize Configuration:
+Click OK to save the connection manager settings.
+</p>
+    <img src="images/sql-to-step006.png" alt="Step 6 Screenshot">
+    </section>
+     <section>
+    <h2>Step 7:  Configure Destination Connection Manager</h2>
+    <p>Set up the connection manager for the destination database (Learning SSIS2) to transfer data into its SQL Server table:
+
+Access Connection Managers Panel:
+In the SSIS package, navigate to the Connection Managers panel at the bottom of the workspace.
+Right-click in the panel and select New Connection.
+Add OLE DB Connection:
+In the Add SSIS Connection Manager window, scroll down and select OLEDB, then click the Add button.
+This connection type enables communication with SQL Server via OLE DB.
+Configure Connection:
+Set up the connection details:
+Select New Connection in the OLE DB configuration dialog.
+Enter the server name (e.g., DESKTOP-IC5ONPG\MSSQLSERVER02) or copy and paste the name directly from SQL Server.
+Choose the destination database (Learning SSIS2) from the dropdown menu.
+Test the Connection:
+Click Test Connection to verify the setup and ensure connectivity to the destination database is successful.
+Finalize Setup:
+Click OK to save the destination connection manager configuration.</p>
+    <img src="images/sql-to-step007.png" alt="Step 7 Screenshot">
+</section>
+<section>
+    <h2>Step 8:   Finalize Destination OLE DB Connection Manager</h2>
+    <p>After adding the OLE DB Connection Manager for the destination database (Learning SSIS2), verify and finalize the connection settings:
+
+Review Existing Connections:
+In the Configure OLE DB Connection Manager dialog, check the list of existing connections.
+Ensure the selected connection points to the correct SQL Server instance and database (Learning SSIS2).
+Create a New Connection (Optional):
+If the desired connection does not exist, click New to create a fresh connection.
+Provide the necessary details such as server name (e.g., DESKTOP-IC5ONPG\MSSQLSERVER02) and database name (Learning SSIS2).
+Verify Connection Properties:
+Validate the properties displayed, including:
+Data Source: SQL Server instance name.
+Initial Catalog: Name of the destination database.
+Integrated Security: Authentication method (e.g., SSPI for Windows Authentication).
+Provider: SQL Native Client (SQLNCLI11.1).
+Click OK:
+Confirm the connection by clicking OK to save the settings.
+</p>
+    <img src="images/sql-to-step008.png" alt="Step 8 Screenshot">
+</section>
+<section>
+    <h2>Step 9:    Configure and Verify Destination SQL Server Connection</h2>
+    <p>This step finalizes the Destination SQL Server Connection Manager for the SSIS package, enabling data loading into the target database (Learning SSIS2):
+
+Select Provider:
+Choose Native OLE DB\SQL Server Native Client 11.0 to connect to the SQL Server database securely and efficiently.
+Enter Server Name:
+Copy the server name from the SQL Server instance (e.g., DESKTOP-IC5ONPG\MSSQLSERVER02) and paste it into the Server Name field.
+Use the Refresh button if required to populate available server instances.
+Authentication:
+Use Windows Authentication for secure access, or specify credentials if using SQL Server authentication.
+Choose Destination Database:
+Select the target database (Learning SSIS2) from the Select or enter a database name dropdown menu.
+Ensure the correct database is chosen for data insertion from the source table.
+Test Connection:
+Click Test Connection to verify successful communication with the SQL Server instance and database.
+A "test succeeded" message confirms proper configuration.
+Save Connection:
+Click OK to save the setup for the Destination Connection Manager.</p>
+    <img src="images/sql-to-step009.png" alt="Step 9 Screenshot">
+</section>
+</section>
+<section>
+    <h2>Step 10:    Rename Source and Destination Connection Managers</h2>
+    <p>TRenaming the connection managers in the SSIS package ensures clear identification of source and destination databases during the data transfer configuration:
+
+Access Connection Managers Panel:
+Locate the Connection Managers panel at the bottom of the SSIS package workspace.
+Rename Source Connection Manager:
+Select the source connection manager and rename it to something meaningful, such as Source_Learning SSIS.
+This identifies the connection manager linked to the source database (Learning SSIS).
+Rename Destination Connection Manager:
+Select the destination connection manager and rename it to Destination_Learning SSIS2.
+This identifies the connection manager linked to the destination database (Learning SSIS2).
+Verify Labels:
+Ensure the renamed labels accurately reflect the purpose of the connection managers to avoid confusion during setup.</p>
+    <img src="images/sql-to-step010.png" alt="Step 10 Screenshot">
+</section>
+<section>
+    <h2>Step 11:    Add OLE DB Source Component</h2>
+    <p>Configure the OLE DB Source in the Data Flow Task to retrieve data from the source SQL Server table (Learning SSIS.tblEmp):
+
+Navigate to the Data Flow Tab:
+Open the Data Flow Task that was created earlier by double-clicking on it in the Control Flow workspace.
+Add OLE DB Source:
+From the SSIS Toolbox panel, drag and drop the OLE DB Source component onto the Data Flow workspace.
+This component is used to extract data from the source database table (tblEmp).
+Connect OLE DB Source:
+Associate the OLE DB Source with the corresponding connection manager (i.e., Source_Learning SSIS) for the source database.
+Prepare for Configuration:
+Double-click the OLE DB Source to begin setting up its connection and mapping to the source table.
+</p>
+    <img src="images/sql-to-step011.png" alt="Step 11 Screenshot">
+</section>
+<section>
+    <h2>Step 12:    Configure the OLE DB Source Component</h2>
+    <p>In this step, configure the OLE DB Source to extract data from the source table (Learning SSIS.tblEmp) for the SQL-to-SQL data transfer:
+
+Open OLE DB Source Editor:
+Double-click on the OLE DB Source component added in the Data Flow workspace to open the OLE DB Source Editor.
+Select Connection Manager:
+Choose the previously configured connection manager (Source_Learning SSIS) for the source database.
+Set Data Access Mode:
+Under Data Access Mode, select Table or View to directly map the source table.
+Choose the Source Table:
+Specify the source table (dbo.tblEmp) from which the data will be extracted for transfer.
+Preview Data:
+Use the Preview button (optional) to verify that the component is able to retrieve the rows from the source table.
+Finalize Configuration:
+Click OK to save and close the OLE DB Source Editor.</p>
+    <img src="images/sql-to-step012.png" alt="Step 12 Screenshot">
+</section>
+<section>
+    <h2>Step 13:    Configure Column Mapping in OLE DB Source</h2>
+    <p>In this step, configure the column mapping in the OLE DB Source Editor to ensure the correct data extraction from the source table (Learning SSIS.tblEmp):
+
+Open Column Mapping:
+Navigate to the Columns tab in the OLE DB Source Editor.
+Select Columns for Extraction:
+Verify and select the columns that need to be extracted from the source table:
+EmpID
+EmpName
+JobTitle
+Salary
+Ensure checkboxes for the required columns are selected.
+Map External to Output Columns:
+Confirm that the External Column names (representing table fields) map directly to the corresponding Output Column names for the Data Flow pipeline.
+Finalize Column Mapping:
+Double-check for any errors or missing column mappings.
+Click OK to save and close the editor.</p>
+    <img src="images/sql-to-step013.png" alt="Step 13 Screenshot">
+</section>
+<section>
+    <h2>Step 14:    Add and Connect OLE DB Destination Component</h2>
+    <p>In this step, configure the Data Flow Task to transfer data from the source table to the destination table by adding and connecting an OLE DB Destination component:
+
+Add OLE DB Destination:
+From the SSIS Toolbox panel, drag and drop the OLE DB Destination onto the Data Flow workspace.
+This component facilitates data insertion into the destination database (Learning SSIS2).
+Connect Source to Destination:
+Drag a connector from the OLE DB Source to the OLE DB Destination.
+This establishes the pipeline flow for transferring data from the source table (Learning SSIS.tblEmp) to the destination (Learning SSIS2).
+Prepare for Configuration:
+Double-click the OLE DB Destination to begin setting up its connection and mapping to the destination table.</p>
+    <img src="images/sql-to-step014.png" alt="Step 14 Screenshot">
+</section>
+<section>
+    <h2>Step 15:    Configure the OLE DB Destination Component</h2>
+    <p>This step involves configuring the OLE DB Destination component to load data from the source into the destination table (Learning SSIS2.tblEmp):
+
+Open OLE DB Destination Editor:
+Double-click on the OLE DB Destination component in the Data Flow workspace to launch the editor.
+Select Connection Manager:
+Choose the previously configured connection manager (Destination_Learning SSIS2) to connect to the destination database.
+Set Data Access Mode:
+Under Data access mode, choose Table or view - fast load for efficient data insertion.
+Specify Destination Table:
+Select the destination table (dbo.tblEmp) from the Name of the table or view dropdown menu.
+Enable Additional Options:
+(Optional) Check the following options for performance and integrity:
+Table lock: Optimize performance during bulk inserts.
+Check constraints: Ensure database constraints are enforced during data insertion.
+Finalize Setup:
+Click OK to save the component configuration, preparing it for column mapping.
+</p>
+    <img src="images/sql-to-step015.png" alt="Step 15 Screenshot">
+</section>
+</section>
+<section>
+    <h2>Step 16:    Map Source Columns to Destination Columns</h2>
+    <p>Finalize the Data Flow Task by mapping the source columns to the destination columns, ensuring data is transferred correctly from the source table (Learning SSIS.tblEmp) to the destination table (Learning SSIS2.tblEmp):
+
+Open Column Mapping:
+Select the Mappings tab in the OLE DB Destination Editor.
+Verify Input and Destination Columns:
+Confirm that each Input Column from the source table corresponds to the correct Destination Column in the destination table:
+EmpID → EmpID
+EmpName → EmpName
+JobTitle → JobTitle
+Salary → Salary
+Automatic Mapping:
+Observe that columns with identical names map automatically, reducing manual effort.
+Adjust mappings if necessary by manually linking input to destination columns using drag-and-drop between available inputs and destinations.
+Finalize Mapping:
+Double-check that all source columns are mapped to their respective destination columns accurately.
+Click OK to save and close the editor.</p>
+    <img src="images/sql-to-step016.png" alt="Step 16 Screenshot">
+</section>
+<section>
+    <h2>Step 17:    Verify SSIS Package Readiness for Execution</h2>
+    <p>Before executing the SSIS package, confirm that all configurations are correct and the SQL Server destination table is ready to receive data:
+
+Review the Data Flow Setup:
+Ensure that the OLE DB Source is properly connected to the OLE DB Destination in the Data Flow Task workspace.
+Verify that there are no error indicators (red crosses) on any components.
+Validate Connection Managers:
+Confirm that the Source_Learning SSIS and Destination_Learning SSIS2 connection managers are correctly mapped and operational.
+Check Destination Table:
+Open SQL Server Management Studio (SSMS) and ensure the destination table (Learning SSIS2.tblEmp) is empty and ready for population during execution.
+Prepare for Execution:
+Once the setup is verified, click the Execute button (green arrow icon) in the SSIS package toolbar to run the package.
+Monitor the execution process to ensure data flows smoothly from the source to the destination table.</p>
+    <img src="images/sql-to-step017.png" alt="Step 17 Screenshot">
+</section>
+<section>
+    <h2>Step 18:    Verify Destination Table Before Running the SSIS Package</h2>
+    <p>Before executing the SSIS package, ensure the destination table (Learning SSIS2.tblEmp) is empty and ready to receive data:
+
+Open SQL Server Management Studio (SSMS):
+Navigate to the destination database (Learning SSIS2) in the Object Explorer.
+Query the Destination Table:
+Run the following SQL query to check the contents of the destination table:
+SQL
+USE [Learning SSIS2];
+SELECT * FROM dbo.tblEmp;
+Verify that the query returns no rows, indicating that the table is empty.
+Ensure Correct Table Schema:
+Confirm that the table structure matches the expected schema with columns: EmpID, EmpName, JobTitle, and Salary.
+Prepare for Execution:
+Leave the table in its empty state to verify successful data insertion once the SSIS package is run.</p>
+    <img src="images/sql-to-step018.png" alt="Step 18 Screenshot">
+</section>
+<section>
+    <h2>Step 19:    Execute SSIS Package and Verify Data Flow</h2>
+    <p>After executing the SSIS package, confirm the successful transfer of data from the source database (Learning SSIS.tblEmp) to the destination database (Learning SSIS2.tblEmp):
+
+Run the SSIS Package:
+Click the Start button (green arrow icon) in the SSIS toolbar to execute the package.
+Monitor Data Flow Progress:
+Observe the Data Flow Task workspace, where the status indicators on the components will update:
+A green checkmark on the OLE DB Source confirms successful data extraction from the source table.
+A green checkmark on the OLE DB Destination confirms successful data insertion into the destination table.
+Check the row count in the pipeline between the components (e.g., 10 rows in this instance) to verify the amount of data transferred.
+Connection Managers Validation:
+Ensure the Source_Learning SSIS and Destination_Learning SSIS2 connection managers are active during execution.
+Verify Execution Completion:
+Confirm that the package execution completes without errors.</p>
+    <img src="images/sql-to-step019.png" alt="Step 19 Screenshot">
+</section>
+<section>
+    <h2>Step 20:   Verify Data in Destination Table After SSIS Package Execution</h2>
+    <p>After executing the SSIS package, validate that the data was correctly transferred from the source table (Learning SSIS.tblEmp) to the destination table (Learning SSIS2.tblEmp):
+
+Open SQL Server Management Studio (SSMS):
+Navigate to the destination database (Learning SSIS2) in the Object Explorer.
+Expand the Tables node and verify the schema of the destination table (dbo.tblEmp), confirming it matches the expected structure:
+EmpID → INT
+EmpName → VARCHAR(50)
+JobTitle → VARCHAR(50)
+Salary → MONEY
+Query the Destination Table:
+Run the following SQL query to retrieve and verify the inserted rows:
+SQL
+USE [Learning SSIS2];
+SELECT * FROM dbo.tblEmp;
+Ensure the data in the destination table matches the expected values from the source table (Learning SSIS.tblEmp).
+Validation:
+Check that all rows have been populated correctly and that there are no discrepancies or missing data.</p>
+    <img src="images/sql-to-step020.png" alt="Step 20 Screenshot">
+</section>
+<footer>
+  <button onclick="location.href='dashboard.html';">Back to Dashboard</button>
+</footer>
+</body>
+</html>
